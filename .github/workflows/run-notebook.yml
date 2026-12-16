@@ -1,0 +1,30 @@
+name: Run research notebook
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/run-notebook.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Execute notebook
+        run: jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=300 --output executed_notebook.ipynb pairs_trading_mean_reversion.ipynb
+      - name: Save executed notebook
+        uses: actions/upload-artifact@v4
+        with:
+          name: executed-notebook
+          path: executed_notebook.ipynb
+          retention-days: 7
