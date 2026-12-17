@@ -1,6 +1,6 @@
 # Statistical Arbitrage: Pairs Trading
 
-An independent extension of quantitative trading coursework at the University of Calgary. This project investigates whether temporary deviations between two highly correlated US equities can be traded using a mean-reversion strategy.
+This project investigates whether temporary deviations between two highly correlated US equities can be traded using a mean-reversion strategy.
 
 ## Approach
 
